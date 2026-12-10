@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: hollowdeep-relay
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node index.mjs
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: "22"
